@@ -2,7 +2,7 @@ import os
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 
-FONT_FAMILY = "Segoe UI"
+from config import COLOR_THEMES, FONT_FAMILY
 
 
 class SettingsView(ctk.CTkFrame):
@@ -35,7 +35,7 @@ class SettingsView(ctk.CTkFrame):
         ctk.CTkLabel(theme_card, text="Color Palette:", font=ctk.CTkFont(family=FONT_FAMILY, size=13), text_color=theme["TEXT_PRIMARY"]).grid(row=1, column=0, sticky="w", padx=20, pady=10)
 
         self.theme_combo = ctk.CTkOptionMenu(
-            theme_card, values=["Cyberpunk", "Ocean Breeze", "Forest", "Midnight"],
+            theme_card, values=list(COLOR_THEMES),
             fg_color=theme["CARD"], button_color=theme["CARD"], button_hover_color=theme["BORDER"],
             text_color=theme["TEXT_PRIMARY"], font=ctk.CTkFont(family=FONT_FAMILY, size=12),
             command=self.change_color_theme_action
@@ -48,33 +48,25 @@ class SettingsView(ctk.CTkFrame):
         paths_card.pack(fill="x", pady=(0, 18))
         paths_card.grid_columnconfigure(1, weight=1)
 
-        ctk.CTkLabel(paths_card, text="STORAGE & DIRECTORY PATHS", font=ctk.CTkFont(family=FONT_FAMILY, size=12, weight="bold"), text_color=theme["ACCENT_PURPLE"]).grid(row=0, column=0, columnspan=2, sticky="w", padx=20, pady=(15, 10))
+        ctk.CTkLabel(paths_card, text="STORAGE & DIRECTORY PATHS", font=ctk.CTkFont(family=FONT_FAMILY, size=12, weight="bold"), text_color=theme["ACCENT_PURPLE"]).grid(row=0, column=0, columnspan=3, sticky="w", padx=20, pady=(15, 10))
+
+        browse_style = dict(
+            text="📁 Browse", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
+            fg_color=theme["CARD"], border_color=theme["BORDER"], border_width=1, hover_color=theme["BORDER"],
+            text_color=theme["TEXT_PRIMARY"], width=90,
+        )
 
         # Import Path
         ctk.CTkLabel(paths_card, text="Default Import Folder:", font=ctk.CTkFont(family=FONT_FAMILY, size=13), text_color=theme["TEXT_PRIMARY"]).grid(row=1, column=0, sticky="w", padx=20, pady=10)
-
-        self.import_path_lbl = ctk.CTkLabel(paths_card, text=self.app.settings.get("import_dir"), font=ctk.CTkFont(family=FONT_FAMILY, size=11), text_color=theme["TEXT_SECONDARY"])
-        self.import_path_lbl.grid(row=1, column=1, sticky="w", padx=(10, 120), pady=10)
-
-        change_imp_btn = ctk.CTkButton(
-            paths_card, text="📁 Browse", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
-            fg_color=theme["CARD"], border_color=theme["BORDER"], border_width=1, hover_color=theme["BORDER"],
-            text_color=theme["TEXT_PRIMARY"], width=90, command=self.change_import_dir_action,
-        )
-        change_imp_btn.place(relx=1.0, rely=0.28, anchor="e", x=-20)
+        self.import_path_lbl = ctk.CTkLabel(paths_card, text=self.app.settings.get("import_dir"), font=ctk.CTkFont(family=FONT_FAMILY, size=11), text_color=theme["TEXT_SECONDARY"], anchor="w")
+        self.import_path_lbl.grid(row=1, column=1, sticky="ew", padx=10, pady=10)
+        ctk.CTkButton(paths_card, command=self.change_import_dir_action, **browse_style).grid(row=1, column=2, padx=(0, 20), pady=10)
 
         # Export Path
         ctk.CTkLabel(paths_card, text="Default Export Folder:", font=ctk.CTkFont(family=FONT_FAMILY, size=13), text_color=theme["TEXT_PRIMARY"]).grid(row=2, column=0, sticky="w", padx=20, pady=10)
-
-        self.export_path_lbl = ctk.CTkLabel(paths_card, text=self.app.settings.get("export_dir"), font=ctk.CTkFont(family=FONT_FAMILY, size=11), text_color=theme["TEXT_SECONDARY"])
-        self.export_path_lbl.grid(row=2, column=1, sticky="w", padx=(10, 120), pady=10)
-
-        change_exp_btn = ctk.CTkButton(
-            paths_card, text="📁 Browse", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
-            fg_color=theme["CARD"], border_color=theme["BORDER"], border_width=1, hover_color=theme["BORDER"],
-            text_color=theme["TEXT_PRIMARY"], width=90, command=self.change_export_dir_action,
-        )
-        change_exp_btn.place(relx=1.0, rely=0.55, anchor="e", x=-20)
+        self.export_path_lbl = ctk.CTkLabel(paths_card, text=self.app.get_export_dir(), font=ctk.CTkFont(family=FONT_FAMILY, size=11), text_color=theme["TEXT_SECONDARY"], anchor="w")
+        self.export_path_lbl.grid(row=2, column=1, sticky="ew", padx=10, pady=10)
+        ctk.CTkButton(paths_card, command=self.change_export_dir_action, **browse_style).grid(row=2, column=2, padx=(0, 20), pady=10)
 
         # Purge Cache
         purge_btn = ctk.CTkButton(
@@ -82,7 +74,15 @@ class SettingsView(ctk.CTkFrame):
             fg_color=theme["CARD"], border_color=theme["BORDER"], border_width=1, hover_color="#3D2020",
             text_color="#FF6B6B", command=self.clear_cache_action,
         )
-        purge_btn.grid(row=3, column=0, columnspan=2, sticky="ew", padx=20, pady=(10, 15))
+        purge_btn.grid(row=3, column=0, columnspan=3, sticky="ew", padx=20, pady=(10, 5))
+
+        # Clear generated audio
+        clear_btn = ctk.CTkButton(
+            paths_card, text="🗑 Delete All Generated Audio", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
+            fg_color=theme["CARD"], border_color=theme["BORDER"], border_width=1, hover_color="#3D2020",
+            text_color="#FF6B6B", command=self.app.clear_library,
+        )
+        clear_btn.grid(row=4, column=0, columnspan=3, sticky="ew", padx=20, pady=(5, 15))
 
         # Card 3: Audio Defaults
         audio_card = ctk.CTkFrame(scroll_container, fg_color=theme["PANEL"], corner_radius=12, border_color=theme["BORDER"], border_width=1)
@@ -99,6 +99,13 @@ class SettingsView(ctk.CTkFrame):
         current_fmt = self.app.settings.get("format", "mp3")
         self.opt_default_format.set(f".{current_fmt}" if not current_fmt.startswith(".") else current_fmt)
         self.opt_default_format.grid(row=1, column=1, sticky="e", padx=20, pady=10)
+
+        ctk.CTkLabel(audio_card, text="Pitch, prompts, locale & more:", font=ctk.CTkFont(family=FONT_FAMILY, size=13), text_color=theme["TEXT_PRIMARY"]).grid(row=2, column=0, sticky="w", padx=20, pady=(10, 15))
+        ctk.CTkButton(
+            audio_card, text="🔧 Open Preferences", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
+            fg_color=theme["CARD"], border_color=theme["BORDER"], border_width=1, hover_color=theme["BORDER"],
+            text_color=theme["TEXT_PRIMARY"], command=self.app.open_preferences,
+        ).grid(row=2, column=1, sticky="e", padx=20, pady=(10, 15))
 
         save_btn = ctk.CTkButton(
             scroll_container, text="💾 Save Application Settings & Memory", font=ctk.CTkFont(family=FONT_FAMILY, weight="bold", size=13),
@@ -142,7 +149,7 @@ class SettingsView(ctk.CTkFrame):
                     if os.path.isfile(file_path):
                         os.remove(file_path)
                         count += 1
-            messagebox.showinfo("Cache Purged", f"Purged {count} temporary audio preview files.")
+            messagebox.showinfo("Cache Purged", f"Purged {count} temporary audio files.")
         except Exception as e:
             messagebox.showerror("Cache Clear Error", f"Failed to clear cache:\n{str(e)}")
 

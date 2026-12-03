@@ -2,7 +2,7 @@ import os
 from datetime import datetime
 import customtkinter as ctk
 
-FONT_FAMILY = "Segoe UI"
+from config import FONT_FAMILY
 
 
 class HistoryView(ctk.CTkFrame):
@@ -43,17 +43,28 @@ class HistoryView(ctk.CTkFrame):
 
         self.refresh_list()
 
+    def _collect_files(self):
+        """Recent generations plus files in the export folder, de-duplicated, newest first."""
+        seen, files = set(), []
+        for path in list(self.app.recent_generations) + self.app.get_all_exported_files():
+            key = os.path.normcase(os.path.abspath(path))
+            if key not in seen and os.path.exists(path):
+                seen.add(key)
+                files.append(path)
+        files.sort(key=os.path.getmtime, reverse=True)
+        return files
+
     def refresh_list(self):
         theme = self.app.get_theme_colors()
 
         for widget in self.history_list.winfo_children():
             widget.destroy()
 
-        files = self.app.get_all_exported_files()
+        files = self._collect_files()
 
         if not files:
             ctk.CTkLabel(
-                self.history_list, text="No generated audio files found in the export location.",
+                self.history_list, text="No generated audio yet. Generations and exported files will appear here.",
                 font=ctk.CTkFont(family=FONT_FAMILY, size=13), text_color=theme["TEXT_SECONDARY"]
             ).pack(pady=30)
             return
@@ -62,8 +73,7 @@ class HistoryView(ctk.CTkFrame):
             filename = os.path.basename(file_path)
 
             try:
-                mod_time = os.path.getmtime(file_path)
-                dt_str = datetime.fromtimestamp(mod_time).strftime("%Y-%m-%d  %I:%M:%S %p")
+                dt_str = datetime.fromtimestamp(os.path.getmtime(file_path)).strftime("%Y-%m-%d  %I:%M:%S %p")
             except Exception:
                 dt_str = "Unknown Date"
 
@@ -79,27 +89,37 @@ class HistoryView(ctk.CTkFrame):
             btn_box = ctk.CTkFrame(item_frame, fg_color="transparent")
             btn_box.pack(side="right", padx=15, pady=10)
 
-            # Wrapped commands in lambda functions to defer evaluation
-            play_btn = ctk.CTkButton(
+            ctk.CTkButton(
                 btn_box, text="▶ Play", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
                 width=65, height=28, fg_color=theme["ACCENT_CYAN"], text_color="#000000",
                 command=lambda f=file_path: self.play_history_file(f)
-            )
-            play_btn.pack(side="left", padx=3)
+            ).pack(side="left", padx=3)
 
-            pause_btn = ctk.CTkButton(
+            ctk.CTkButton(
                 btn_box, text="⏸ Pause", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
                 width=65, height=28, fg_color=theme["BORDER"], text_color=theme["TEXT_PRIMARY"],
                 command=lambda: self.app.pause_audio()
-            )
-            pause_btn.pack(side="left", padx=3)
+            ).pack(side="left", padx=3)
 
-            stop_btn = ctk.CTkButton(
+            ctk.CTkButton(
                 btn_box, text="⏹ Stop", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
                 width=65, height=28, fg_color=theme["BORDER"], text_color=theme["TEXT_PRIMARY"],
                 command=lambda: self.app.stop_audio()
-            )
-            stop_btn.pack(side="left", padx=3)
+            ).pack(side="left", padx=3)
+
+            ctk.CTkButton(
+                btn_box, text="💾 Save As", font=ctk.CTkFont(family=FONT_FAMILY, size=11, weight="bold"),
+                width=75, height=28, fg_color=theme["BORDER"], text_color=theme["ACCENT_PURPLE"],
+                command=lambda f=file_path: self.app.save_entry_as(f)
+            ).pack(side="left", padx=3)
+
+            # Delete only applies to entries tracked in Recent Generations.
+            if file_path in self.app.recent_generations:
+                ctk.CTkButton(
+                    btn_box, text="🗑", width=34, height=28, fg_color=theme["BORDER"],
+                    hover_color="#3D2020", text_color="#FF6B6B",
+                    command=lambda f=file_path: self.app.delete_entry(f)
+                ).pack(side="left", padx=3)
 
     def play_history_file(self, file_path):
         self.active_history_file = file_path

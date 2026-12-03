@@ -9,17 +9,21 @@ import time
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 
-import config
-from backend import TTSProcessor
-from config import COLOR_THEMES, FONT_FAMILY  # re-exported for views.py
-from dialogs import PreferencesDialog
-from views import StudioView, HistoryView, SettingsView
-
-__all__ = ["TTSApp", "COLOR_THEMES", "FONT_FAMILY", "resource_path"]
+from . import config
+from .config import COLOR_THEMES, FONT_FAMILY, OPEN_FOLDER_CHOICES, VOICE_LOCALES, default_settings
+from .backend import TTSProcessor
+from .dialogs import PreferencesDialog
+from .studio_view import StudioView
+from .history_view import HistoryView
+from .settings_view import SettingsView
 
 
 def resource_path(relative_path: str) -> str:
-    base_path = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    base_path = getattr(
+        sys,
+        "_MEIPASS",
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    )
     return os.path.join(base_path, relative_path)
 
 
@@ -99,7 +103,7 @@ class TTSApp(ctk.CTk):
         self.navigate("Studio")
         self.loop.create_task(self._init_voices_async())
 
-        icon_file = resource_path("icon.ico")
+        icon_file = resource_path(os.path.join("assets", "icon.ico"))
         if os.path.exists(icon_file):
             try:
                 self.iconbitmap(icon_file)

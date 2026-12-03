@@ -2,7 +2,7 @@ import os
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 
-from config import COLOR_THEMES, FONT_FAMILY
+from .config import COLOR_THEMES, FONT_FAMILY
 
 
 class SettingsView(ctk.CTkFrame):

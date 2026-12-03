@@ -2,7 +2,7 @@ import os
 from datetime import datetime
 import customtkinter as ctk
 
-from config import FONT_FAMILY
+from .config import FONT_FAMILY
 
 
 class HistoryView(ctk.CTkFrame):

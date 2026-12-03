@@ -3,7 +3,7 @@ import tkinter as tk
 
 import customtkinter as ctk
 
-from gui import TTSApp
+from app.gui import TTSApp
 
 
 async def run_tk_async(app: TTSApp, loop: asyncio.AbstractEventLoop, interval: float = 0.03):

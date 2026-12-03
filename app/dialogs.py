@@ -6,7 +6,7 @@ from tkinter import filedialog, messagebox
 
 import customtkinter as ctk
 
-from config import FONT_FAMILY, OPEN_FOLDER_CHOICES, VOICE_LOCALES, default_settings
+from .config import FONT_FAMILY, OPEN_FOLDER_CHOICES, VOICE_LOCALES, default_settings
 
 
 class PreferencesDialog(ctk.CTkToplevel):

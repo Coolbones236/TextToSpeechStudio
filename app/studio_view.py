@@ -1,9 +1,10 @@
+from logging import config
 import os
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 
-from backend import SUPPORTED_EXTENSIONS, extract_text_from_file
-from config import FONT_FAMILY
+from .backend import SUPPORTED_EXTENSIONS, extract_text_from_file
+from .config import FONT_FAMILY
 
 WELCOME_TEXT = "Welcome to the Text To Speech Studio.\n\nStart typing here or import a document to begin generating audio."
 

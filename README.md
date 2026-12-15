@@ -103,6 +103,6 @@ The download is larger than v1.0.0 because FFmpeg is included.
 
 📄 License, Terms & Third-Party Software
 
-Text To Speech Studio is distributed under custom terms allowing free personal use while restricting modification and redistribution. See the full LICENSE file for details.
+Text To Speech Studio is distributed under custom terms allowing free personal use while restricting modification and redistribution. See the full See [`LICENSE`](License.md). file for details.
 
 This release bundles FFmpeg, which is distributed under its own license. The FFmpeg license text is included with this release (see licenses/FFMPEG_LICENSE.txt and FFMPEG_LICENSE.txt in the release assets). FFmpeg is not covered by this project's license.

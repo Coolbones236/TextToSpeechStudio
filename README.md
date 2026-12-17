@@ -101,6 +101,18 @@ New options get default values, and your existing settings are preserved.
 
 The download is larger than v1.0.0 because FFmpeg is included.
 
+---
+
+### 🐼 About Obinyx Labs
+
+This project is developed and maintained by **[Obinyx Labs](https://obinyxlabs.com)** — an independent solo studio building purposeful automation tools, security utilities, and interactive software.
+
+*Engineered with a purpose.*
+
+* 🌐 **Website:** [obinyxlabs.com](https://obinyxlabs.com)
+* 📫 **Contact:** [contact@obinyxlabs.com](mailto:contact@obinyxlabs.com)
+
+
 📄 License, Terms & Third-Party Software
 
 Text To Speech Studio is distributed under custom terms allowing free personal use while restricting modification and redistribution. See the full See [`LICENSE`](License.md). file for details.

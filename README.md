@@ -1,28 +1,24 @@
-# 🎙️ Text To Speech Studio
+🎙️ Text To Speech Studio
 
-**A sleek, modern Windows desktop application for generating, previewing, managing, and exporting neural text-to-speech audio.**
+A sleek, modern Windows desktop application for generating, previewing, managing, and exporting neural text-to-speech audio.
 
 Built with persistent workspace state, fine-grained voice controls, bundled FFmpeg exporting, and asynchronous document import—all in a standalone, zero-setup executable.
 
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(64--bit)-0078D6?style=flat-square&logo=windows)
-![Engine](https://img.shields.io/badge/Engine-edge--tts-blueviolet?style=flat-square)
-![Export](https://img.shields.io/badge/Export-.mp3%20%7C%20.wav-success?style=flat-square)
-![License](https://img.shields.io/badge/License-Custom%20Personal%20Use-lightgrey?style=flat-square)
+✨ Features
 
----
+Persistent Dark-Mode Workspace: Navigate seamlessly across Studio, History, and Settings without losing your editor text, voice selection, slider values, or playback state.
 
-## ✨ Features
+Neural Voice & Audio Controls: Powered by edge-tts with live locale filtering (en-US, en-GB, en-AU, en-CA, en-IN, or All), gender/language metadata tags, and granular controls for speed, volume, and pitch (-50 to +50 Hz).
 
-* **Persistent Dark-Mode Workspace:** Navigate seamlessly across **Studio**, **History**, and **Settings** without losing your editor text, voice selection, slider values, or playback state.
-* **Neural Voice & Audio Controls:** Powered by `edge-tts` with live locale filtering (`en-US`, `en-GB`, `en-AU`, `en-CA`, `en-IN`, or `All`), gender/language metadata tags, and granular controls for **speed**, **volume**, and **pitch** (`-50` to `+50 Hz`).
-* **Zero-Setup `.mp3` & `.wav` Export:** Export directly using the bundled FFmpeg binary—no external installation or flashing console windows required.
-* **Unified Generation History:** Every audio generation is auto-saved to `Documents/TextToSpeechStudio/Generated` and appears at the top of **Recent Generations** and the **History** tab with quick **▶ Play**, **💾 Save As**, and **🗑 Delete** actions.
-* **Background Document Import:** Asynchronously import `.txt`, `.docx` (including tables), `.pdf`, `.rtf`, and `.odt` files up to **25 MB**, with clear error handling for password-protected or scanned PDFs.
-* **Customizable Themes & Preferences:** Switch between built-in color palettes (*Cyberpunk*, *Ocean Breeze*, *Forest*, *Midnight*) in **Settings**, and configure prompts, history limits, default directories, and cache cleanup in **Preferences (🔧)**.
+Zero-Setup .mp3 & .wav Export: Export directly using the bundled FFmpeg binary—no external installation or flashing console windows required.
 
----
+Unified Generation History: Every audio generation is auto-saved to Documents/TextToSpeechStudio/Generated and appears at the top of Recent Generations and the History tab with quick ▶ Play, 💾 Save As, and 🗑 Delete actions.
 
-## 🖼️ Visual Preview
+Background Document Import: Asynchronously import .txt, .docx (including tables), .pdf, .rtf, and .odt files up to 25 MB, with clear error handling for password-protected or scanned PDFs.
+
+Customizable Themes & Preferences: Switch between built-in color palettes (Cyberpunk, Ocean Breeze, Forest, Midnight) in Settings, and configure prompts, history limits, default directories, and cache cleanup in Preferences (🔧).
+
+🖼️ Visual Preview
 
 <p align="center">
   <img width="1198" height="833" alt="Studio View" src="https://github.com/user-attachments/assets/e3561d4c-18c2-471f-8fae-1096a35a06e5" />
@@ -32,31 +28,69 @@ Built with persistent workspace state, fine-grained voice controls, bundled FFmp
   <img width="1197" height="840" alt="Settings View" src="https://github.com/user-attachments/assets/a86c77ff-769d-4f11-b2ea-474d23fef541" />
 </p>
 
----
 
-## 📥 Download & Installation
 
-1. Go to the **Releases** section on the right side of this repository.
-2. Download the latest `TextToSpeechStudio.exe`.
-3. Double-click `TextToSpeechStudio.exe` to launch—no Python environment or external FFmpeg setup required.
+📥 Download & Installation
 
-### System Requirements
-* **OS:** Windows 10 / 11 (64-bit)
-* **User Data Location:** Settings, preview cache, exports, and auto-saved audio are stored in `Documents/TextToSpeechStudio`.
+Go to the Releases section on the right side of this repository.
 
----
+Download the latest TextToSpeechStudio.exe.
 
-## 🚀 Quick Start
+Double-click TextToSpeechStudio.exe to launch—no Python environment or external FFmpeg setup required.
 
-1. **Input Text:** Type or paste text directly into the editor, or click **📁 Import File** to load a `.txt`, `.docx`, `.pdf`, `.rtf`, or `.odt` document.
-2. **Configure Audio:** Select your voice, locale filter, speed, volume, pitch, and output format (`.mp3` or `.wav`).
-3. **Generate:** Click **⚡ GENERATE** (or press `Ctrl+Enter` inside the editor) to synthesize the audio and add it to **Recent Generations**.
-4. **Play & Export:** Use the transport bar or history rows to play, pause, or stop playback, and click **💾 Save Copy** / **💾 Save As** to export a copy anywhere on your PC.
+System Requirements
 
----
+OS: Windows 10 / 11 (64-bit)
 
-## 🛠️ Running & Building From Source
+User Data Location: Settings, preview cache, exports, and auto-saved audio are stored in Documents/TextToSpeechStudio.
 
-1. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
+🚀 Quick Start
+
+Input Text: Type or paste text directly into the editor, or click 📁 Import File to load a .txt, .docx, .pdf, .rtf, or .odt document.
+
+Configure Audio: Select your voice, locale filter, speed, volume, pitch, and output format (.mp3 or .wav).
+
+Generate: Click ⚡ GENERATE (or press Ctrl+Enter inside the editor) to synthesize the audio and add it to Recent Generations.
+
+Play & Export: Use the transport bar or history rows to play, pause, or stop playback, and click 💾 Save Copy / 💾 Save As to export a copy anywhere on your PC.
+
+🛠️ Running & Building From Source
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+
+Launch from the project root:
+
+python main.py
+
+
+Package with PyInstaller:
+
+pyinstaller TextToSpeechStudio.spec
+
+
+⬆️ Upgrade Notes
+
+Auto-saved audio is stored in Documents/TextToSpeechStudio/Generated and automatically trimmed to your Max history setting; files saved elsewhere are never deleted.
+
+New configuration options receive default values automatically while preserving your existing settings.
+
+The executable size is larger than v1.0.0 due to the bundled FFmpeg binary.
+
+🐼 About Obinyx Labs
+
+Developed and maintained by Obinyx Labs — an independent solo studio building purposeful automation tools, security utilities, and interactive software.
+
+Engineered with a purpose.
+
+🌐 Website: obinyxlabs.com
+
+📫 Contact: contact@obinyxlabs.com
+
+📄 License & Third-Party Software
+
+Text To Speech Studio is distributed under custom terms allowing free personal use while restricting modification and redistribution. See the LICENSE file for full details.
+
+This release bundles FFmpeg, which is distributed under its own license and is not covered by this project's license. The full FFmpeg license text is included in licenses/FFMPEG_LICENSE.txt and in the release assets (FFMPEG_LICENSE.txt).
